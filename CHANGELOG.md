@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.7.1]
+
+### Changed
+
+- Registry description cites 100+ sources.
+
 ## [0.7.0]
 
 ### Added
