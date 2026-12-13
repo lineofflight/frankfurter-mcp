@@ -18,6 +18,7 @@ export class FrankfurterClient {
     if (params.base) url.searchParams.set("base", params.base);
     if (params.date) url.searchParams.set("date", params.date);
     if (params.quotes?.length) url.searchParams.set("quotes", params.quotes.join(","));
+    if (params.expand) url.searchParams.set("expand", params.expand);
 
     const res = await fetch(url, { headers: { accept: "application/json" } });
     if (!res.ok) {

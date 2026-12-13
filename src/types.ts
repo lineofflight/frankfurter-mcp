@@ -4,6 +4,16 @@ export interface RateRecord {
   quote: string;
   rate: number;
   provider?: string;
+  providers?: ProviderRate[];
+}
+
+// One source behind a record, present with expand=providers. Excluded entries did not
+// contribute to the blended rate.
+export interface ProviderRate {
+  key: string;
+  date: string;
+  rate: number;
+  excluded?: boolean;
 }
 
 export interface Currency {
@@ -20,6 +30,7 @@ export interface GetRatesParams {
   date?: string;
   quotes?: string[];
   provider?: string;
+  expand?: "providers";
 }
 
 export interface Provider {

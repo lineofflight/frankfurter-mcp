@@ -42,6 +42,13 @@ test("serializes base/date/quotes to v2 query", async () => {
   expect(u.searchParams.get("base")).toBe("USD");
   expect(u.searchParams.get("date")).toBe("2024-03-15");
   expect(u.searchParams.get("quotes")).toBe("EUR,GBP");
+  expect(u.searchParams.has("expand")).toBe(false);
+});
+
+test("serializes expand to v2 query", async () => {
+  const c = new FrankfurterClient(BASE);
+  await c.getRates({ quotes: ["USD"], expand: "providers" });
+  expect(new URL(lastUrl).searchParams.get("expand")).toBe("providers");
 });
 
 test("throws with status and body on non-2xx", async () => {

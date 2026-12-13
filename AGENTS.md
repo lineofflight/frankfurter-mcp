@@ -57,6 +57,9 @@ server.json         # MCP registry manifest (remote server, root URL)
   behind a conversion. `provider` routes to `/v2/providers/{key}/rates`: one or
   more institutions' rates as published, never blended, with carry-forward
   across a weekly, fortnightly, monthly or quarterly provider's period.
+  `expand: "providers"` relays the API's per-record `providers` array (each
+  source's key, observation date and rate; `excluded: true` marks entries left
+  out of the blend) so agents can cite sources.
 - `list_currencies` — supported currency, precious metal and crypto asset
   codes and names as `{ code: name }`. Optional `query` filters by code/name
   fragment, case-insensitively; no matches returns `{}`.

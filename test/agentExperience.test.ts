@@ -202,7 +202,7 @@ test("legacy providers remains validated without advertising another parameter",
   const { tools } = await client.listTools();
   expect(
     Object.keys(tools.find((t) => t.name === "get_rates")?.inputSchema.properties ?? {}),
-  ).toEqual(["base", "date", "quotes", "provider"]);
+  ).toEqual(["base", "date", "quotes", "provider", "expand"]);
   const { text } = await call(client, "get_rates", { providers: "ecb" });
   expect(JSON.parse(text)[0].provider).toBe("ECB");
   const invalid = await call(client, "get_rates", { providers: 42 });

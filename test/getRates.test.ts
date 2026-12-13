@@ -12,7 +12,7 @@ async function connect(fc: FrankfurterClient): Promise<Client> {
   return client;
 }
 
-test("get_rates advertises base, date, quotes, and provider", async () => {
+test("get_rates advertises base, date, quotes, provider, and expand", async () => {
   const fc = new FrankfurterClient("https://api.test");
   vi.spyOn(fc, "getRates").mockResolvedValue([]);
   const client = await connect(fc);
@@ -20,7 +20,7 @@ test("get_rates advertises base, date, quotes, and provider", async () => {
   const { tools } = await client.listTools();
   const getRates = tools.find((t) => t.name === "get_rates");
   const props = Object.keys(getRates?.inputSchema.properties ?? {}).sort();
-  expect(props).toEqual(["base", "date", "provider", "quotes"]);
+  expect(props).toEqual(["base", "date", "expand", "provider", "quotes"]);
 });
 
 test("get_rates relays the records for a single date", async () => {
@@ -139,4 +139,55 @@ test("get_rates and convert accept dataset keys longer than a provider key", asy
   });
   expect(converted.isError).toBeFalsy();
   expect(spy).toHaveBeenCalledWith(expect.objectContaining({ provider: "CBIC.EXPORT" }));
+});
+
+test("get_rates passes expand through and relays each record's sources", async () => {
+  const record = {
+    date: "2026-12-13",
+    base: "EUR",
+    quote: "USD",
+    rate: 1.0815,
+    providers: [
+      { key: "ECB", date: "2026-12-11", rate: 1.082 },
+      { key: "BCBO", date: "2026-12-11", rate: 1.0893, excluded: true },
+    ],
+  };
+  const fc = new FrankfurterClient("https://api.test");
+  const spy = vi.spyOn(fc, "getRates").mockResolvedValue([record]);
+  const client = await connect(fc);
+
+  const res = await client.callTool({
+    name: "get_rates",
+    arguments: { quotes: ["USD"], expand: "providers" },
+  });
+  expect(spy).toHaveBeenCalledWith(expect.objectContaining({ expand: "providers" }));
+  const text = (res.content as Array<{ type: string; text: string }>)[0].text;
+  expect(JSON.parse(text)).toEqual([record]);
+});
+
+test("get_rates passes expand to each provider request", async () => {
+  const fc = new FrankfurterClient("https://api.test");
+  const spy = vi.spyOn(fc, "getRates").mockResolvedValue([]);
+  const client = await connect(fc);
+
+  await client.callTool({
+    name: "get_rates",
+    arguments: { provider: ["ECB", "UST"], expand: "providers" },
+  });
+  expect(spy).toHaveBeenCalledWith(
+    expect.objectContaining({ provider: "ECB", expand: "providers" }),
+  );
+  expect(spy).toHaveBeenCalledWith(
+    expect.objectContaining({ provider: "UST", expand: "providers" }),
+  );
+});
+
+test("get_rates rejects an unsupported expand value", async () => {
+  const fc = new FrankfurterClient("https://api.test");
+  const spy = vi.spyOn(fc, "getRates").mockResolvedValue([]);
+  const client = await connect(fc);
+
+  const res = await client.callTool({ name: "get_rates", arguments: { expand: "source" } });
+  expect(res.isError).toBe(true);
+  expect(spy).not.toHaveBeenCalled();
 });

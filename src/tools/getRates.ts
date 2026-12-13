@@ -22,6 +22,12 @@ export const getRatesShape = {
   provider: PROVIDERS.optional().describe(
     "Provider or dataset keys, e.g. ['ECB','NBP.B']; omit for blended rates.",
   ),
+  expand: z
+    .enum(["providers"])
+    .optional()
+    .describe(
+      "'providers' adds each source's key, observation date and rate to every record; excluded:true marks entries left out of the blend. Large, so filter quotes.",
+    ),
 };
 
 export interface GetRatesArgs {
@@ -30,6 +36,7 @@ export interface GetRatesArgs {
   quotes?: string[];
   provider?: string[];
   providers?: unknown;
+  expand?: "providers";
 }
 
 export function registerGetRates(server: McpServer, client: FrankfurterClient): void {
@@ -38,7 +45,7 @@ export function registerGetRates(server: McpServer, client: FrankfurterClient): 
     {
       title: "Get exchange rates",
       description:
-        "Latest or dated reference rates. Provider rates retain published digits on their own base. Returns rate records; if any provider fails, returns {rates,errors} preserving successes. Retry only failed providers.",
+        "Latest or dated reference rates. Provider rates retain published digits on their own base. Set expand:'providers' to cite the sources behind a blended rate. Returns rate records; if any provider fails, returns {rates,errors} preserving successes. Retry only failed providers.",
       annotations: { readOnlyHint: true, openWorldHint: true },
       // Retain the legacy providers argument at runtime without advertising two
       // names for the same choice. Validate it explicitly below.
@@ -51,7 +58,7 @@ export function registerGetRates(server: McpServer, client: FrankfurterClient): 
         );
         if (unknown.length) {
           throw new Error(
-            `Unknown argument(s): ${unknown.join(", ")}. Use base, date, quotes or provider.`,
+            `Unknown argument(s): ${unknown.join(", ")}. Use base, date, quotes, provider or expand.`,
           );
         }
         if (args.provider !== undefined && args.providers !== undefined) {
@@ -65,6 +72,7 @@ export function registerGetRates(server: McpServer, client: FrankfurterClient): 
             date: args.date,
             quotes: args.quotes,
             provider: undefined,
+            expand: args.expand,
           });
           return { content: [{ type: "text" as const, text: JSON.stringify(records) }] };
         }
@@ -77,6 +85,7 @@ export function registerGetRates(server: McpServer, client: FrankfurterClient): 
               date: args.date,
               quotes: args.quotes,
               provider,
+              expand: args.expand,
             });
             return records.map((r) => ({ ...r, provider }));
           }),
