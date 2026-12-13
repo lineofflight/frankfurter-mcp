@@ -21,6 +21,8 @@ over Frankfurter's v2 blended multi-source reference rates.
   is `{rates, errors}`, retaining successful rates and identifying failures by
   provider. Only a complete failure sets `isError`. Retry only failed providers.
   The legacy `providers` alias still works but cannot be combined with `provider`.
+  Set `expand: "providers"` to list each source behind a blended rate, with its
+  observation date and rate, for citing sources.
 - **`list_currencies`** — supported currency, precious metal and crypto asset
   codes and names as `{ code: name }`. Optional `query` matches a code or name
   fragment, case-insensitively, including historical currencies.

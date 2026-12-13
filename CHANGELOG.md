@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `expand` in `get_rates` to list each source behind a rate.
+
 ### Changed
 
 - Provider frequency types and descriptions include `fortnightly`.
