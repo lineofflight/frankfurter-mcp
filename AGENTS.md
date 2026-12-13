@@ -56,7 +56,7 @@ server.json         # MCP registry manifest (remote server, root URL)
   successes, with `isError` only when all provider requests fail. The raw-rate companion
   behind a conversion. `provider` routes to `/v2/providers/{key}/rates`: one or
   more institutions' rates as published, never blended, with carry-forward
-  across a weekly, monthly or quarterly provider's period.
+  across a weekly, fortnightly, monthly or quarterly provider's period.
 - `list_currencies` — supported currency, precious metal and crypto asset
   codes and names as `{ code: name }`. Optional `query` filters by code/name
   fragment, case-insensitively; no matches returns `{}`.

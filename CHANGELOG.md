@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Provider frequency types and descriptions include `fortnightly`.
+
 ## [0.7.1]
 
 ### Changed

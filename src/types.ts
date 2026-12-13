@@ -33,7 +33,7 @@ export interface Provider {
   start_date?: string | null;
   end_date?: string | null;
   publish_cadence?: string | null;
-  frequency?: "daily" | "weekly" | "monthly" | "quarterly";
+  frequency?: "daily" | "weekly" | "fortnightly" | "monthly" | "quarterly";
   publishes_missed?: number | null;
   currencies: string[];
   datasets?: Dataset[];
@@ -44,6 +44,6 @@ export interface Provider {
 export interface Dataset {
   key: string;
   default: boolean;
-  frequency?: "daily" | "weekly" | "monthly" | "quarterly";
+  frequency?: "daily" | "weekly" | "fortnightly" | "monthly" | "quarterly";
   currencies: string[];
 }
