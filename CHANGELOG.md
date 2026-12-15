@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.8.0]
+
 ### Added
 
 - `expand` in `get_rates` to list each source behind a rate.
@@ -13,6 +15,7 @@ All notable changes to this project are documented here. The format follows
 ### Changed
 
 - Provider frequency types and descriptions include `fortnightly`.
+- Shorten registry description to match directory copy.
 
 ## [0.7.1]
 
